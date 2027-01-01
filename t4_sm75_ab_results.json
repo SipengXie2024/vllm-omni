@@ -1,0 +1,631 @@
+{
+  "base_sha": "3697976d0677e751ba67acae49dad2e0bb191d4c",
+  "head_sha": "23fb38e41112b58293db9cb315db9f43a23b7418",
+  "diff_sha256": "c72103777887e4a555b17f7a73ddaf16bb67413b1d39d1db92997a60040fb14a",
+  "base": {
+    "label": "base_3697976d0677",
+    "git_sha": "3697976d0677e751ba67acae49dad2e0bb191d4c",
+    "environment": {
+      "gpu_name": "Tesla T4",
+      "compute_capability": "7.5",
+      "max_shared_memory_bytes_vllm": 65536,
+      "python_version": "3.13.18",
+      "torch_version": "2.14.0+cu130",
+      "triton_version": "3.8.0",
+      "vllm_version": "0.36.0"
+    },
+    "selected_long_decode_config": {
+      "BLOCK_N": 128,
+      "num_stages": 3,
+      "compiled_sm75_shared_bytes": 67584
+    },
+    "warm_baseline_s": [
+      0.000256,
+      0.00015,
+      0.000174,
+      0.000145,
+      0.000139
+    ],
+    "warm_cache": {
+      "total_files": 9,
+      "cubins": 1,
+      "fish_cubins": 1
+    },
+    "outer_backend_schedule_trials": [
+      {
+        "batch_size": 1,
+        "max_seq_len": 128,
+        "block_table_cols": 64,
+        "first_s": 2.134096,
+        "repeat_warm_s": 0.000266,
+        "delta_fish_cubins": 1,
+        "delta_files": 8,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 256,
+        "block_table_cols": 64,
+        "first_s": 1.916177,
+        "repeat_warm_s": 0.000293,
+        "delta_fish_cubins": 1,
+        "delta_files": 8,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 512,
+        "block_table_cols": 64,
+        "first_s": 1.355546,
+        "repeat_warm_s": 0.000404,
+        "delta_fish_cubins": 1,
+        "delta_files": 8,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 1024,
+        "block_table_cols": 64,
+        "first_s": 1.415789,
+        "repeat_warm_s": 0.000628,
+        "delta_fish_cubins": 1,
+        "delta_files": 8,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 128,
+        "block_table_cols": 80,
+        "first_s": 1.3294,
+        "repeat_warm_s": 0.000286,
+        "delta_fish_cubins": 1,
+        "delta_files": 8,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 256,
+        "block_table_cols": 96,
+        "first_s": 1.372171,
+        "repeat_warm_s": 0.000333,
+        "delta_fish_cubins": 1,
+        "delta_files": 8,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 512,
+        "block_table_cols": 112,
+        "first_s": 1.421559,
+        "repeat_warm_s": 0.000379,
+        "delta_fish_cubins": 1,
+        "delta_files": 8,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 1024,
+        "block_table_cols": 128,
+        "first_s": 1.360823,
+        "repeat_warm_s": 0.000648,
+        "delta_fish_cubins": 1,
+        "delta_files": 8,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 1025,
+        "block_table_cols": 128,
+        "first_s": 3.847602,
+        "repeat_warm_s": null,
+        "delta_fish_cubins": 2,
+        "delta_files": 16,
+        "error": "OutOfResources: out of resource: shared memory, Required: 67584, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 2049,
+        "block_table_cols": 192,
+        "first_s": 3.010012,
+        "repeat_warm_s": null,
+        "delta_fish_cubins": 2,
+        "delta_files": 16,
+        "error": "OutOfResources: out of resource: shared memory, Required: 67584, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 3073,
+        "block_table_cols": 256,
+        "first_s": 3.079837,
+        "repeat_warm_s": null,
+        "delta_fish_cubins": 2,
+        "delta_files": 16,
+        "error": "OutOfResources: out of resource: shared memory, Required: 67584, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 4097,
+        "block_table_cols": 320,
+        "first_s": 2.9718,
+        "repeat_warm_s": null,
+        "delta_fish_cubins": 2,
+        "delta_files": 16,
+        "error": "OutOfResources: out of resource: shared memory, Required: 67584, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+      },
+      {
+        "batch_size": 2,
+        "max_seq_len": 1025,
+        "block_table_cols": 128,
+        "first_s": 1.595147,
+        "repeat_warm_s": null,
+        "delta_fish_cubins": 1,
+        "delta_files": 8,
+        "error": "OutOfResources: out of resource: shared memory, Required: 67584, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+      },
+      {
+        "batch_size": 2,
+        "max_seq_len": 2049,
+        "block_table_cols": 192,
+        "first_s": 2.31083,
+        "repeat_warm_s": null,
+        "delta_fish_cubins": 1,
+        "delta_files": 8,
+        "error": "OutOfResources: out of resource: shared memory, Required: 67584, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+      },
+      {
+        "batch_size": 3,
+        "max_seq_len": 2049,
+        "block_table_cols": 192,
+        "first_s": 1.623837,
+        "repeat_warm_s": null,
+        "delta_fish_cubins": 1,
+        "delta_files": 8,
+        "error": "OutOfResources: out of resource: shared memory, Required: 67584, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+      },
+      {
+        "batch_size": 4,
+        "max_seq_len": 3073,
+        "block_table_cols": 256,
+        "first_s": 1.450792,
+        "repeat_warm_s": null,
+        "delta_fish_cubins": 1,
+        "delta_files": 8,
+        "error": "OutOfResources: out of resource: shared memory, Required: 67584, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+      }
+    ],
+    "direct_per_step_max_seq_len_trials": [
+      {
+        "max_seq_len": 65,
+        "first_s": 1.379629,
+        "delta_fish_cubins": 1,
+        "delta_files": 8
+      },
+      {
+        "max_seq_len": 66,
+        "first_s": 1.414664,
+        "delta_fish_cubins": 1,
+        "delta_files": 8
+      },
+      {
+        "max_seq_len": 67,
+        "first_s": 1.503273,
+        "delta_fish_cubins": 1,
+        "delta_files": 8
+      },
+      {
+        "max_seq_len": 68,
+        "first_s": 1.377486,
+        "delta_fish_cubins": 1,
+        "delta_files": 8
+      },
+      {
+        "max_seq_len": 69,
+        "first_s": 1.625933,
+        "delta_fish_cubins": 1,
+        "delta_files": 8
+      },
+      {
+        "max_seq_len": 70,
+        "first_s": 2.322439,
+        "delta_fish_cubins": 1,
+        "delta_files": 8
+      },
+      {
+        "max_seq_len": 71,
+        "first_s": 1.731032,
+        "delta_fish_cubins": 1,
+        "delta_files": 8
+      },
+      {
+        "max_seq_len": 72,
+        "first_s": 1.490641,
+        "delta_fish_cubins": 1,
+        "delta_files": 8
+      }
+    ],
+    "final_cache": {
+      "total_files": 233,
+      "cubins": 29,
+      "fish_cubins": 29
+    },
+    "numerical_parity": [
+      {
+        "dtype": "float16",
+        "batch_size": 1,
+        "max_seq_len": 137,
+        "max_abs_diff": 0.000244,
+        "assert_close_3e2": true,
+        "error": null
+      },
+      {
+        "dtype": "float16",
+        "batch_size": 1,
+        "max_seq_len": 1025,
+        "max_abs_diff": null,
+        "assert_close_3e2": false,
+        "error": "OutOfResources: out of resource: shared memory, Required: 67584, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+      },
+      {
+        "dtype": "float16",
+        "batch_size": 2,
+        "max_seq_len": 1540,
+        "max_abs_diff": null,
+        "assert_close_3e2": false,
+        "error": "OutOfResources: out of resource: shared memory, Required: 67584, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+      },
+      {
+        "dtype": "float16",
+        "batch_size": 3,
+        "max_seq_len": 2300,
+        "max_abs_diff": null,
+        "assert_close_3e2": false,
+        "error": "OutOfResources: out of resource: shared memory, Required: 67584, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+      },
+      {
+        "dtype": "bfloat16",
+        "batch_size": 1,
+        "max_seq_len": 137,
+        "max_abs_diff": 0.001953,
+        "assert_close_3e2": true,
+        "error": null
+      },
+      {
+        "dtype": "bfloat16",
+        "batch_size": 1,
+        "max_seq_len": 1025,
+        "max_abs_diff": null,
+        "assert_close_3e2": false,
+        "error": "OutOfResources: out of resource: shared memory, Required: 67584, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+      },
+      {
+        "dtype": "bfloat16",
+        "batch_size": 2,
+        "max_seq_len": 1540,
+        "max_abs_diff": null,
+        "assert_close_3e2": false,
+        "error": "OutOfResources: out of resource: shared memory, Required: 67584, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+      },
+      {
+        "dtype": "bfloat16",
+        "batch_size": 3,
+        "max_seq_len": 2300,
+        "max_abs_diff": null,
+        "assert_close_3e2": false,
+        "error": "OutOfResources: out of resource: shared memory, Required: 67584, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+      }
+    ]
+  },
+  "head": {
+    "label": "head_23fb38e41112",
+    "git_sha": "23fb38e41112b58293db9cb315db9f43a23b7418",
+    "environment": {
+      "gpu_name": "Tesla T4",
+      "compute_capability": "7.5",
+      "max_shared_memory_bytes_vllm": 65536,
+      "python_version": "3.13.18",
+      "torch_version": "2.14.0+cu130",
+      "triton_version": "3.8.0",
+      "vllm_version": "0.36.0"
+    },
+    "selected_long_decode_config": {
+      "BLOCK_N": 64,
+      "num_stages": 2,
+      "compiled_sm75_shared_bytes": 34816
+    },
+    "warm_baseline_s": [
+      0.000275,
+      0.000146,
+      0.000127,
+      0.000127,
+      0.000136
+    ],
+    "warm_cache": {
+      "total_files": 9,
+      "cubins": 1,
+      "fish_cubins": 1
+    },
+    "outer_backend_schedule_trials": [
+      {
+        "batch_size": 1,
+        "max_seq_len": 128,
+        "block_table_cols": 64,
+        "first_s": 0.000193,
+        "repeat_warm_s": 0.000133,
+        "delta_fish_cubins": 0,
+        "delta_files": 0,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 256,
+        "block_table_cols": 64,
+        "first_s": 0.000241,
+        "repeat_warm_s": 0.000218,
+        "delta_fish_cubins": 0,
+        "delta_files": 0,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 512,
+        "block_table_cols": 64,
+        "first_s": 0.000343,
+        "repeat_warm_s": 0.00031,
+        "delta_fish_cubins": 0,
+        "delta_files": 0,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 1024,
+        "block_table_cols": 64,
+        "first_s": 0.000596,
+        "repeat_warm_s": 0.000549,
+        "delta_fish_cubins": 0,
+        "delta_files": 0,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 128,
+        "block_table_cols": 80,
+        "first_s": 0.000166,
+        "repeat_warm_s": 0.000126,
+        "delta_fish_cubins": 0,
+        "delta_files": 0,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 256,
+        "block_table_cols": 96,
+        "first_s": 0.000239,
+        "repeat_warm_s": 0.000185,
+        "delta_fish_cubins": 0,
+        "delta_files": 0,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 512,
+        "block_table_cols": 112,
+        "first_s": 0.00034,
+        "repeat_warm_s": 0.000375,
+        "delta_fish_cubins": 0,
+        "delta_files": 0,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 1024,
+        "block_table_cols": 128,
+        "first_s": 0.000573,
+        "repeat_warm_s": 0.000541,
+        "delta_fish_cubins": 0,
+        "delta_files": 0,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 1025,
+        "block_table_cols": 128,
+        "first_s": 2.26997,
+        "repeat_warm_s": 0.00053,
+        "delta_fish_cubins": 3,
+        "delta_files": 24,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 2049,
+        "block_table_cols": 192,
+        "first_s": 0.000618,
+        "repeat_warm_s": 0.000542,
+        "delta_fish_cubins": 0,
+        "delta_files": 0,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 3073,
+        "block_table_cols": 256,
+        "first_s": 0.000612,
+        "repeat_warm_s": 0.000551,
+        "delta_fish_cubins": 0,
+        "delta_files": 0,
+        "error": null
+      },
+      {
+        "batch_size": 1,
+        "max_seq_len": 4097,
+        "block_table_cols": 320,
+        "first_s": 0.000716,
+        "repeat_warm_s": 0.000642,
+        "delta_fish_cubins": 0,
+        "delta_files": 0,
+        "error": null
+      },
+      {
+        "batch_size": 2,
+        "max_seq_len": 1025,
+        "block_table_cols": 128,
+        "first_s": 0.000714,
+        "repeat_warm_s": 0.000596,
+        "delta_fish_cubins": 0,
+        "delta_files": 0,
+        "error": null
+      },
+      {
+        "batch_size": 2,
+        "max_seq_len": 2049,
+        "block_table_cols": 192,
+        "first_s": 0.000928,
+        "repeat_warm_s": 0.000832,
+        "delta_fish_cubins": 0,
+        "delta_files": 0,
+        "error": null
+      },
+      {
+        "batch_size": 3,
+        "max_seq_len": 2049,
+        "block_table_cols": 192,
+        "first_s": 0.001067,
+        "repeat_warm_s": 0.001056,
+        "delta_fish_cubins": 0,
+        "delta_files": 0,
+        "error": null
+      },
+      {
+        "batch_size": 4,
+        "max_seq_len": 3073,
+        "block_table_cols": 256,
+        "first_s": 0.001905,
+        "repeat_warm_s": 0.001866,
+        "delta_fish_cubins": 0,
+        "delta_files": 0,
+        "error": null
+      }
+    ],
+    "direct_per_step_max_seq_len_trials": [
+      {
+        "max_seq_len": 65,
+        "first_s": 0.000202,
+        "delta_fish_cubins": 0,
+        "delta_files": 0
+      },
+      {
+        "max_seq_len": 66,
+        "first_s": 0.000215,
+        "delta_fish_cubins": 0,
+        "delta_files": 0
+      },
+      {
+        "max_seq_len": 67,
+        "first_s": 0.000239,
+        "delta_fish_cubins": 0,
+        "delta_files": 0
+      },
+      {
+        "max_seq_len": 68,
+        "first_s": 0.000172,
+        "delta_fish_cubins": 0,
+        "delta_files": 0
+      },
+      {
+        "max_seq_len": 69,
+        "first_s": 0.000165,
+        "delta_fish_cubins": 0,
+        "delta_files": 0
+      },
+      {
+        "max_seq_len": 70,
+        "first_s": 0.000164,
+        "delta_fish_cubins": 0,
+        "delta_files": 0
+      },
+      {
+        "max_seq_len": 71,
+        "first_s": 0.000167,
+        "delta_fish_cubins": 0,
+        "delta_files": 0
+      },
+      {
+        "max_seq_len": 72,
+        "first_s": 0.000166,
+        "delta_fish_cubins": 0,
+        "delta_files": 0
+      }
+    ],
+    "final_cache": {
+      "total_files": 33,
+      "cubins": 4,
+      "fish_cubins": 4
+    },
+    "numerical_parity": [
+      {
+        "dtype": "float16",
+        "batch_size": 1,
+        "max_seq_len": 137,
+        "max_abs_diff": 0.000244,
+        "assert_close_3e2": true,
+        "error": null
+      },
+      {
+        "dtype": "float16",
+        "batch_size": 1,
+        "max_seq_len": 1025,
+        "max_abs_diff": 0.000122,
+        "assert_close_3e2": true,
+        "error": null
+      },
+      {
+        "dtype": "float16",
+        "batch_size": 2,
+        "max_seq_len": 1540,
+        "max_abs_diff": 6.1e-05,
+        "assert_close_3e2": true,
+        "error": null
+      },
+      {
+        "dtype": "float16",
+        "batch_size": 3,
+        "max_seq_len": 2300,
+        "max_abs_diff": 0.000122,
+        "assert_close_3e2": true,
+        "error": null
+      },
+      {
+        "dtype": "bfloat16",
+        "batch_size": 1,
+        "max_seq_len": 137,
+        "max_abs_diff": 0.001953,
+        "assert_close_3e2": true,
+        "error": null
+      },
+      {
+        "dtype": "bfloat16",
+        "batch_size": 1,
+        "max_seq_len": 1025,
+        "max_abs_diff": 0.000977,
+        "assert_close_3e2": true,
+        "error": null
+      },
+      {
+        "dtype": "bfloat16",
+        "batch_size": 2,
+        "max_seq_len": 1540,
+        "max_abs_diff": 0.000977,
+        "assert_close_3e2": true,
+        "error": null
+      },
+      {
+        "dtype": "bfloat16",
+        "batch_size": 3,
+        "max_seq_len": 2300,
+        "max_abs_diff": 0.000977,
+        "assert_close_3e2": true,
+        "error": null
+      }
+    ]
+  }
+}

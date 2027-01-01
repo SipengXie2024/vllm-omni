@@ -1,0 +1,115 @@
+$ git rev-parse HEAD
+23fb38e41112b58293db9cb315db9f43a23b7418
+$ pytest -v -o addopts= --tb=short tests/attention/test_fish_kvcache_attn.py
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/vllm_omni_repro_n5c8etuk/vllm-omni
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.5.0, mock-3.17.0, huggingface_hub-2.9.0, langsmith-0.17.0, anyio-4.16.0, platformdirs-4.15.1, typeguard-4.7.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 89 items
+
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_enabled_by_default PASSED [  1%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_fast_path_is_unavailable_off_cuda PASSED [  2%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_enabled_values_are_consistent[] PASSED [  3%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_enabled_values_are_consistent[1] PASSED [  4%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_enabled_values_are_consistent[true] PASSED [  5%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_enabled_values_are_consistent[yes] PASSED [  6%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_enabled_values_are_consistent[on] PASSED [  7%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_enabled_values_are_consistent[required] PASSED [  8%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_disabled_values_are_consistent[0] PASSED [ 10%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_disabled_values_are_consistent[false] PASSED [ 11%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_disabled_values_are_consistent[no] PASSED [ 12%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_disabled_values_are_consistent[off] PASSED [ 13%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_disabled_values_are_consistent[disabled] PASSED [ 14%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_disabled_values_are_consistent[disable] PASSED [ 15%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_attn_guard_accepts_decode_only_shape[None] PASSED [ 16%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_attn_guard_accepts_decode_only_shape[sliding_window1] PASSED [ 17%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_attn_guard_rejects_unsupported_block_size PASSED [ 19%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_attn_guard_rejects_non_dense_head_dimension PASSED [ 20%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_wraps_only_model_instance[False] PASSED [ 21%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_wraps_only_model_instance[True] PASSED [ 22%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_unbinds_kv_on_vllm_cache_layout PASSED [ 23%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_vllm_strided_cache_hits_fast_path PASSED [ 24%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_install_is_idempotent PASSED [ 25%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_falls_back_to_original_forward_on_guard_miss PASSED [ 26%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_uses_decode_seq_lens_upper_bound PASSED [ 28%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_uses_cpu_upper_bound_above_metadata_max PASSED [ 29%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_slices_upper_bound_by_active_batch PASSED [ 30%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_falls_back_on_short_upper_bound_shape PASSED [ 31%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_falls_back_on_non_cpu_upper_bound PASSED [ 32%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_required_rejects_non_cpu_upper_bound PASSED [ 33%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_required_rejects_underestimated_upper_bound PASSED [ 34%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_required_rejects_missing_upper_bound PASSED [ 35%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_required_rejects_zero_installed_layers PASSED [ 37%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_required_raises_on_guard_miss PASSED [ 38%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_required_allows_prefill_fallback PASSED [ 39%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_falls_back_without_cpu_upper_bound PASSED [ 40%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_attn_guard_accepts_decode_metadata_above_small_cap PASSED [ 41%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_attn_guard_rejects_seq_len_above_block_table_capacity PASSED [ 42%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_decode_reuses_long_workspace PASSED [ 43%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_decode_workspace_miss_rejects_cuda_graph_capture PASSED [ 44%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_backend_prewarms_capture_workspaces PASSED [ 46%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[1-dtype0-64] PASSED [ 47%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[1-dtype0-128] PASSED [ 48%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[1-dtype0-256] PASSED [ 49%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[1-dtype0-512] PASSED [ 50%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[1-dtype0-1024] PASSED [ 51%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[1-dtype0-1025] PASSED [ 52%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[1-dtype0-2048] PASSED [ 53%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[1-dtype1-64] PASSED [ 55%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[1-dtype1-128] PASSED [ 56%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[1-dtype1-256] PASSED [ 57%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[1-dtype1-512] PASSED [ 58%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[1-dtype1-1024] PASSED [ 59%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[1-dtype1-1025] PASSED [ 60%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[1-dtype1-2048] PASSED [ 61%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[3-dtype0-64] PASSED [ 62%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[3-dtype0-128] PASSED [ 64%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[3-dtype0-256] PASSED [ 65%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[3-dtype0-512] PASSED [ 66%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[3-dtype0-1024] PASSED [ 67%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[3-dtype0-1025] PASSED [ 68%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[3-dtype0-2048] PASSED [ 69%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[3-dtype1-64] PASSED [ 70%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[3-dtype1-128] PASSED [ 71%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[3-dtype1-256] PASSED [ 73%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[3-dtype1-512] PASSED [ 74%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[3-dtype1-1024] PASSED [ 75%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[3-dtype1-1025] PASSED [ 76%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference[3-dtype1-2048] PASSED [ 77%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference_with_vllm_strided_cache[dtype0-512] PASSED [ 78%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference_with_vllm_strided_cache[dtype0-2048] PASSED [ 79%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference_with_vllm_strided_cache[dtype1-512] PASSED [ 80%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_matches_reference_with_vllm_strided_cache[dtype1-2048] PASSED [ 82%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_packed_offsets_cross_int32_boundary PASSED [ 83%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_zero_seq_len_writes_zero PASSED [ 84%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_handles_mixed_short_and_long_seq_lens PASSED [ 85%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_handles_zero_short_and_long_seq_lens PASSED [ 86%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_can_be_captured_by_cuda_graph PASSED [ 87%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_long_op_can_be_captured_by_cuda_graph PASSED [ 88%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_64kb_smem_matches_reference[1-dtype0-1025] PASSED [ 89%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_64kb_smem_matches_reference[1-dtype0-2048] PASSED [ 91%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_64kb_smem_matches_reference[1-dtype1-1025] PASSED [ 92%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_64kb_smem_matches_reference[1-dtype1-2048] PASSED [ 93%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_64kb_smem_matches_reference[3-dtype0-1025] PASSED [ 94%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_64kb_smem_matches_reference[3-dtype0-2048] PASSED [ 95%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_64kb_smem_matches_reference[3-dtype1-1025] PASSED [ 96%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_native_op_64kb_smem_matches_reference[3-dtype1-2048] PASSED [ 97%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_triton_kernels_despecialize_dynamic_dimensions PASSED [ 98%]
+tests/attention/test_fish_kvcache_attn.py::test_fish_kvcache_long_decode_fits_64kb_shared_memory_target PASSED [100%]
+
+=============================== warnings summary ===============================
+vllm_omni/__init__.py:22
+  /tmp/vllm_omni_repro_n5c8etuk/vllm-omni/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+  This typically happens in development mode before building.
+  Using fallback version 'dev'.
+    from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--- Running Summary
+======================== 89 passed, 1 warning in 18.06s ========================
+
+[exit_code=0]
